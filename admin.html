@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | Portfolio Blog</title>
+<style>
+body{font-family:"Poppins",sans-serif;background:#f5f8ff;margin:0;padding:0;}
+.container{max-width:600px;margin:3rem auto;background:#fff;padding:2rem;border-radius:10px;box-shadow:0 4px 15px rgba(0,0,0,.1);}
+h2{text-align:center;color:#0056d6;margin-bottom:1.5rem;}
+input,textarea,button{width:100%;padding:.8rem;margin:.5rem 0;border-radius:6px;border:1px solid #ccc;font-size:1rem;}
+button{background:#0056d6;color:#fff;border:none;cursor:pointer;}
+button:hover{background:#003b8e;}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Admin Blog Uploader</h2>
+<input type="password" id="pass" placeholder="Enter password">
+<button onclick="login()">Login</button>
+<div id="formDiv" style="display:none;">
+<input type="text" id="title" placeholder="Blog Title">
+<input type="date" id="date">
+<textarea id="desc" placeholder="Short Description"></textarea>
+<textarea id="content" placeholder="Full Content"></textarea>
+<input type="file" id="imgInput" accept="image/*">
+<input type="text" id="token" placeholder="GitHub Personal Access Token">
+<button onclick="uploadBlog()">Upload Blog</button>
+<p id="msg"></p>
+</div>
+</div>
+<script>
+function login(){
+  const p=document.getElementById('pass').value;
+  if(p==='Admin123'){document.getElementById('formDiv').style.display='block';} else{alert('Wrong Password');}
+}
+
+function uploadBlog(){
+  const title=document.getElementById('title').value;
+  const date=document.getElementById('date').value;
+  const desc=document.getElementById('desc').value;
+  const content=document.getElementById('content').value;
+  const token=document.getElementById('token').value;
+  const file=document.getElementById('imgInput').files[0];
+  if(!title||!date||!desc){alert('Fill all fields');return;}
+  const reader=new FileReader();
+  reader.onload=function(e){
+    const imgBase=e.target.result;
+    updateJSON(title,date,desc,content,imgBase,token);
+  };
+  if(file){reader.readAsDataURL(file);} else{updateJSON(title,date,desc,content,'',token);}
+}
+
+async function updateJSON(title,date,desc,content,img,token){
+  const user='prashantmajhola-maker';
+  const repo='portfolio-site';
+  const path='blogs.json';
+  try{
+    // Get SHA
+    const getRes=await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${path}`);
+    const data=await getRes.json();
+    const sha=data.sha;
+    const existing=JSON.parse(atob(data.content));
+    existing.push({title:title,date:date,description:desc,content:content,image:img});
+    const body={message:'New blog added',content:btoa(JSON.stringify(existing,null,2)),sha:sha};
+    const res=await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${path}`,{
+      method:'PUT',
+      headers:{Authorization:'token '+token,'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    });
+    if(res.ok){document.getElementById('msg').innerText='Blog uploaded successfully!';} else{document.getElementById('msg').innerText='Error uploading blog';}
+  }catch(err){console.error(err);document.getElementById('msg').innerText='Error: '+err;}
+}
+</script>
+</body>
+</html>

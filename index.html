@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prashant Singh | Portfolio</title>
+<style>
+:root {
+  --primary: #0056d6;
+  --secondary: #003b8e;
+  --text: #222;
+  --bg: #f5f8ff;
+  --white: #fff;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+body{background:var(--bg);color:var(--text);line-height:1.6;}
+header{background:var(--primary);color:var(--white);text-align:center;padding:2rem 1rem;box-shadow:0 3px 10px rgba(0,0,0,0.2);}
+header h1{font-size:2rem;margin-bottom:.5rem;}
+header p{font-size:1rem;opacity:.9;}
+nav{background:var(--secondary);display:flex;justify-content:center;gap:2rem;padding:.7rem;}
+nav a{color:var(--white);text-decoration:none;font-weight:500;transition:.3s;}
+nav a:hover{text-decoration:underline;}
+section{max-width:900px;margin:3rem auto;background:var(--white);padding:2rem;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1);}
+section h2{color:var(--primary);margin-bottom:1rem;border-bottom:2px solid var(--primary);display:inline-block;padding-bottom:.3rem;}
+.skills{display:flex;flex-wrap:wrap;gap:10px;}
+.skills span{background:var(--primary);color:var(--white);padding:8px 15px;border-radius:20px;font-size:.9rem;}
+footer{background:var(--secondary);color:var(--white);text-align:center;padding:1rem;margin-top:2rem;}
+footer a{color:#aee2ff;text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+.blog-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.blog-card{background:var(--white);border-left:5px solid var(--primary);border-radius:10px;padding:1.5rem;box-shadow:0 3px 10px rgba(0,0,0,.1);transition:transform .3s;}
+.blog-card:hover{transform:translateY(-5px);}
+.blog-card h3{margin-bottom:.5rem;color:var(--primary);}
+.blog-card .date{font-size:.85rem;color:gray;margin-bottom:.5rem;}
+.blog-card p{font-size:.95rem;color:#333;}
+.blog-card img{max-width:100%;border-radius:8px;margin-top:.5rem;}
+.read-more{display:inline-block;margin-top:.8rem;color:var(--primary);font-weight:500;text-decoration:none;}
+.read-more:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+<header>
+<h1>Prashant Singh</h1>
+<p>Creative Developer | Designer | Tech Enthusiast</p>
+</header>
+
+<nav>
+<a href="#about">About</a>
+<a href="#product">Product</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+<a href="#blog">Blog</a>
+</nav>
+
+<section id="about">
+<h2>About Me</h2>
+<p>Hi, I’m <strong>Prashant Singh</strong> — a passionate developer who loves building digital experiences with creativity and logic.</p>
+</section>
+
+<section id="product">
+<h2>My Products</h2>
+<p>I have built several projects and apps focusing on simplicity, usability, and innovation.</p>
+<p>🔗 <a href="https://github.com/prashantmajhola-maker" target="_blank">Visit my GitHub Projects</a></p>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="skills">
+<span>HTML</span>
+<span>CSS</span>
+<span>JavaScript</span>
+<span>Python</span>
+<span>App Design</span>
+<span>UI/UX</span>
+<span>Kodular</span>
+<span>Git & GitHub</span>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>📧 Email: <a href="mailto:yourmail@example.com">yourmail@example.com</a><br>
+🌐 GitHub: <a href="https://github.com/prashantmajhola-maker" target="_blank">prashantmajhola-maker</a></p>
+</section>
+
+<section id="blog">
+<h2>Blog</h2>
+<div class="blog-container" id="blogContainer"></div>
+</section>
+
+<footer>
+<p>© 2025 Prashant Singh | Built with ❤️ using HTML + CSS<br>
+Hosted on <a href="https://github.com/prashantmajhola-maker">GitHub</a></p>
+</footer>
+
+<script>
+async function loadBlogs(){
+  try{
+    const res=await fetch('blogs.json');
+    const blogs=await res.json();
+    const container=document.getElementById('blogContainer');
+    container.innerHTML='';
+    blogs.reverse().forEach(blog=>{
+      const div=document.createElement('div');
+      div.className='blog-card';
+      div.innerHTML=`<h3>${blog.title}</h3>
+      <p class="date">Published: ${blog.date}</p>
+      <p>${blog.description}</p>
+      ${blog.image?'<img src="'+blog.image+'"/>':''}
+      <a href="#" class="read-more">Read More →</a>`;
+      container.appendChild(div);
+    });
+  }catch(err){console.error(err);}
+}
+loadBlogs();
+</script>
+</body>
+</html>
